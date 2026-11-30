@@ -1,18 +1,22 @@
-# CoAkka Runtime Swift 3.2.1
+# CoAkka Runtime Swift 3.3.1 candidate
 
 ![CoAkka](https://raw.githubusercontent.com/phuong-tran/coakka-samples/main/docs/common/assets/brand/coakka-logo.png)
 
 CoAkka Runtime for Swift uses the same Core as the other connectors.
-In 3.2.1, the first two numbers identify the bundled Core generation (3.2)
+In 3.3.1, the first two numbers identify the bundled Core generation (3.3)
 and the last identifies the Swift connector revision (1). The package includes
-Core build `f9e5a632d` (ABI 1) and retains the public 3.0.0 Swift API.
+Core build `16bdd692f` (ABI 1) and retains the public 3.0.0 Swift API.
+
+This is an unpublished candidate. The commands below describe the future
+release; no tag, upload or publication is authorized. Current published versions
+remain in the public package ledger.
 
 ## Install with Swift Package Manager
 
 Add the exact dependency to your application's `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.2.1")
+.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.3.1")
 ```
 
 In the application target's dependencies, add:
@@ -27,7 +31,7 @@ required.
 
 The package requires Swift 6.0 or later. Tested profiles use Apple Swift 6.2
 on macOS ARM64 and Swift 6.0.3 on Linux and Windows x64. Native targets are
-macOS 13 ARM64, Linux ARM64 (glibc 2.35), Linux x64 (glibc 2.36) and Windows x64.
+macOS 13 ARM64, Linux ARM64 (glibc 2.36), Linux x64 (glibc 2.36) and Windows x64.
 The included Windows ARM64 image is an evaluation preview; use a supported
 target for production. See the
 [platform evidence](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/reference/runtime-package-platform-evidence.md).
@@ -65,7 +69,7 @@ are development fixtures and are absent from installed-consumer qualification.
 
 ## Migration from 2.x
 
-Recompile against 3.2.1. Host close is throwing; replace nonthrowing defer
+For this candidate, recompile against 3.3.1. Host close is throwing; replace nonthrowing defer
 cleanup with a scope that records both causal failures. Runtime values and
 metadata now project the current typed Core contracts. Update names from the
 current API/sample rather than copying another language's identifiers.

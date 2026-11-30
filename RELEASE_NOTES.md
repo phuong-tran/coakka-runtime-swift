@@ -1,5 +1,14 @@
 # Swift Release Notes
 
+## 3.3.1 candidate — unpublished
+
+Adopts full-feature Runtime Core 3.3, build `16bdd692faf918d1a959c073ad20318392659f4b`,
+ABI 1. Retains the Swift API, ARC/callback/async ownership, default multiplex
+and cache-off configuration. No Core feature is compiled out. The C adapter
+projects the SDK transport-provider field under its existing Swift-facing name.
+Linux ARM64/x64 require glibc 2.36; macOS ARM64 remains 13.0.
+Qualification is in progress; this entry is not release authorization.
+
 ## 3.2.1
 
 This version uses Runtime Core 3.2, commit `f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45`,

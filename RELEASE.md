@@ -1,7 +1,7 @@
-# Verifying Swift connector 3.2.1
+# Verifying Swift connector 3.3.1
 
-The GitHub tag `v3.2.1` identifies the SwiftPM package with bundled Core 3.2,
-build `f9e5a632d2d046a5b4e89d5ce0c9042aee5c7b45`, ABI 1. Resolve the
+The GitHub tag `v3.3.1` identifies the SwiftPM package with bundled Core 3.3,
+build `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. Resolve the
 exact version with `swift package resolve` and check the tag's commit against
 the revision in `Package.resolved`.
 
@@ -12,3 +12,5 @@ also supplies a SHA-256 sidecar for the attached archive.
 The archive checksum verifies the download bytes. This release does not
 add publisher signing or notarization. See the [README](README.md) for
 installation and deployment requirements.
+
+Each of the five native images includes TLS/mTLS, File Lane and Stream Lane.

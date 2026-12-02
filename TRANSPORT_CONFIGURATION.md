@@ -6,7 +6,7 @@ it does not infer features from the package or silently substitute a mode.
 
 ## Startup And Defaults
 
-Swift 3.3.1 candidate includes Core 3.3 (build
+Swift 3.3.1 includes Core 3.3 (build
 `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1). Inspect
 `deliveryConfig()` to read the delivery mode accepted by the running Core.
 Optional CPU/connection/I/O/monitor groups are passed to Core construction.
@@ -115,8 +115,7 @@ Pi, BeagleBone, bare metal, industrial Android, and rotation guidance.
 
 The package includes five native images for Core 3.3 (build `16bdd692f`, ABI 1):
 macOS ARM64, Linux ARM64/x64, Windows x64 and Windows ARM64. Windows ARM64
-is an evaluation preview without official support or a final 3.3.1 matching-host
-execution claim. Publisher signing is currently absent and documented
+is a preview with focused correctness coverage on Windows 11 ARM64. Publisher signing is currently absent and documented
 separately from package digests. Package presence does not replace native
 execution evidence. Use [common troubleshooting](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/operations/troubleshooting.md)
 for loader/CPU mismatch, dependencies, Gatekeeper, SmartScreen/Authenticode,

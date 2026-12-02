@@ -717,7 +717,7 @@ int32_t coakka_swift_runtime_get_info(coakka_swift_runtime_library_t *library,
     out_info->feature_flags = native.feature_flags;
     out_info->runtime_version = native.runtime_version;
     out_info->git_commit = native.git_commit;
-    out_info->backend = native.southbound_backend;
+    out_info->backend = native.transport_provider;
     return COAKKA_SWIFT_OK;
 }
 

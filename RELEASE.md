@@ -1,6 +1,6 @@
-# Verifying Swift connector 3.3.1
+# Verifying Swift connector 3.3.2
 
-The GitHub tag `v3.3.1` identifies the SwiftPM package with bundled Core 3.3,
+The GitHub tag `v3.3.2` identifies the SwiftPM package with bundled Core 3.3,
 build `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. Resolve the
 exact version with `swift package resolve` and check the tag's commit against
 the revision in `Package.resolved`.

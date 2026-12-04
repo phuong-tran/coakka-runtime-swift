@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact_name": "coakka-runtime-swift",
-  "artifact_version": "3.3.1",
+  "artifact_version": "3.3.2",
   "private_qualification_only": false,
   "core_source": "16bdd692faf918d1a959c073ad20318392659f4b",
   "abi_version": 1,

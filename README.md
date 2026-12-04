@@ -1,103 +1,252 @@
-# CoAkka Runtime Swift 3.3.1
+# CoAkka Runtime Swift
 
 ![CoAkka](https://raw.githubusercontent.com/phuong-tran/coakka-samples/main/docs/common/assets/brand/coakka-logo.png)
 
-CoAkka Runtime embeds a native runtime in a Swift application. Register
-handlers under target names to exchange requests, replies and deadletters.
-The package includes File Lane, Stream Lane and TCP with TLS or mutual TLS.
+**Your work. Your language. Connected.**
 
-For HTTP servers and clients in Swift, see the separate
-[CoAkka HTTP Runtime for Swift](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/swift).
+Register application handlers in Swift and call them by target name across
+languages, processes and hosts using CoAkka Runtime.
 
-## Install or upgrade with Swift Package Manager
+[CoAkka Portal](https://coakka.io)
 
-Add or update the dependency in your application's `Package.swift`.
+- Technical support at [support@coakka.io](mailto:support@coakka.io)
+- General inquiries at [contact@coakka.io](mailto:contact@coakka.io)
+
+## Contents
+
+- [Overview](#overview)
+- [Install and quickstart](#install-and-quickstart)
+- [Compatibility and versions](#compatibility-and-versions)
+  - [Version 3.3.2](#version-332)
+- [Upgrade or migrate](#upgrade-or-migrate)
+- [Features and guides](#features-and-guides)
+  - [Connection strategy](#connection-strategy)
+  - [File Lane](#file-lane)
+  - [Stream Lane](#stream-lane)
+- [Deployment](#deployment)
+- [Samples, benchmarks and support](#samples-benchmarks-and-support)
+- [Sponsorship](#sponsorship)
+- [License](#license)
+
+## Overview
+
+The Swift connector exposes Core's request, reply and resource contracts
+through Swift types and application-owned handlers.
+
+CoAkka is a polyglot, cross-platform ecosystem. Each product has its own
+packages, supported hosts and lifecycle. An application can use one product
+or combine them.
+
+**CoAkka Runtime** is an embedded runtime for service-to-service and local
+application work across languages and hosts. The application owns its
+handlers and business logic. Core handles delivery.
+
+- Named targets route request/reply and one-way events to local or peer
+  handlers. Envelopes carry the payload and delivery metadata. Core
+  matches replies and enforces request deadlines.
+- Bounded queues limit admitted work. Core reports refusals, timeouts
+  and structured deadletters when delivery fails.
+- Versioned route snapshots let supported hosts update routing live.
+  Peer connections use multiplexed TCP by default and can use TLS or
+  mutual TLS.
+- Health, pressure counters and optional monitoring expose delivery
+  behavior. File Lane transfers bulk data and Stream Lane carries
+  framed streams.
+
+[Runtime guides](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/README.md) ·
+[Messages and routing](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/explanation/runtime-message-and-routing-model.md)
+
+**CoAkka HTTP Runtime** is a full HTTP server and client for browser
+frontends, HTTP APIs and upstream services. Select a standalone HTTP/1.1, HTTP/2 or HTTP/3 listener,
+or serve buffered requests and replies across all three on one HTTPS port
+with the MultiProtocol profile. MultiProtocol serves buffered exchanges.
+Use a standalone listener for streaming, SSE or WebSocket. The standalone
+feature set includes:
+
+- Bounded admission and backpressure limit active exchanges and resource
+  use. Typed outcomes identify overload and resource refusals.
+- Static frontend assets, single-page application fallback, file downloads
+  and byte ranges, plus optional compression for buffered responses.
+- Streaming uploads and responses, Server-Sent Events (SSE), and WebSocket
+  sessions over HTTP/1.1.
+- Outbound HTTP calls with deadlines and cancellation, TLS and mutual TLS
+  where supported by the listener profile, and graceful shutdown.
+- Health and effective-configuration inspection, optional monitoring,
+  and live route or handler updates on supported profiles.
+
+[HTTP Runtime features and protocol support](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-http-runtime/reference/FEATURES.md) ·
+[Serve a frontend and backend](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/explanation/frontend-and-backend.md) ·
+[HTTP Runtime for Swift](https://github.com/phuong-tran/coakka-publish/tree/main/coakka-http-runtime/swift)
+
+**CoAkka Logger** provides application logging with bounded storage,
+explicit admission and delivery outcomes, and observable backpressure.
+[Logger guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-logger/README.md)
+
+**Optional integrations** include Runtime Addons for tasks such as
+acquiring files before File Lane delivery, and HTTP Runtime Inspect for
+route inspection and OpenAPI export when a service enables inspection.
+[Runtime Addons](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/runtime-addons.md) ·
+[HTTP Runtime Inspect](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-http-runtime/inspect/metadata-and-openapi.md)
+
+A Swift service can serve browser traffic through HTTP Runtime, call a
+pricing handler in another language through Runtime, and record the outcome
+with CoAkka Logger. [Runnable examples](https://github.com/phuong-tran/coakka-samples)
+
+## Install and quickstart
+
+Add the exact Git-backed dependency to your application's `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.3.1")
+.package(url: "https://github.com/phuong-tran/coakka-runtime-swift.git", exact: "3.3.2")
 ```
 
-Use the existing product in your application target.
+Add the library product to your application target.
 
 ```swift
 .product(name: "CoAkkaRuntime", package: "coakka-runtime-swift")
 ```
 
-Import `CoAkkaRuntime` in Swift source. Run `swift package resolve` and
-check that `Package.resolved` selects version `3.3.1`. For a dependency
-already declared with a compatible version range, use
-`swift package update coakka-runtime-swift`. Xcode projects use the same
-Git URL and version requirement.
+Import `CoAkkaRuntime` in Swift source and run `swift package resolve`.
+The selected version in `Package.resolved` is `3.3.2`, from Git tag `v3.3.2`.
+Use the same Git URL and exact version when adding the package in Xcode.
 
-In `3.3.1`, `3.3` identifies the bundled Core generation and the final
-`1` is the Swift connector's first revision on it. The package includes
-Core build `16bdd692faf918d1a959c073ad20318392659f4b` (ABI 1) and retains
-the Swift API and product used by 3.2.1.
+Open the [SwiftPM first-run sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic),
+set its dependency to `exact: "3.3.2"`, then run `swift run CoAkkaFirstRun`.
+The program prints `accepted-hello` and closes the runtime host.
 
-## Build requirements
+## Compatibility and versions
 
-The manifest requires Swift 6.0 or later. Tested toolchains use Apple Swift
-6.2 on macOS ARM64 and Swift 6.0.3 on Linux ARM64/x64 and Windows x64/ARM64.
-Linux requires glibc 2.36 or newer. The macOS minimum is 13. Windows ARM64
-remains a preview and passed correctness checks on Windows 11 ARM64.
-[Platform evidence](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/reference/runtime-package-platform-evidence.md)
+Connector versions use `MAJOR.MINOR.REVISION`. The first two numbers identify
+the Core generation and the last number identifies the connector revision.
 
-SwiftPM builds the library and copies the bundled Core resources.
+## Version `3.3.2`
 
-## First run
+`3.3.2` is revision 2 on Core 3.3 build `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1.
+The release refreshes the package documentation and keeps the same native SDK.
 
-Open the [SwiftPM sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic),
-set the dependency to `exact: "3.3.1"` and run `swift run CoAkkaFirstRun`.
-It sends a local request, prints `accepted-hello` and closes the host.
+SwiftPM requires Swift 6.0 or later. It builds the dynamic
+`CoAkkaRuntime` library and copies the matching bundled Core resources.
 
-## Application ownership
+| Target | Platform floor |
+| --- | --- |
+| macOS ARM64 | macOS 13 |
+| Linux x64 and ARM64 | glibc 2.36 |
+| Windows x64 | Windows x64 |
+| Windows ARM64 | Windows 11 ARM64, preview with focused correctness coverage |
 
-Import CoAkkaRuntime, start a host with application identity/routes, register a
-bounded handler and make typed requests. Follow the complete
-[Swift sample](https://github.com/phuong-tran/coakka-samples/tree/main/coakka-runtime/swift/registry-basic)
-for ordinary SwiftPM integration and throwing scoped cleanup.
+[Platform compatibility](https://github.com/phuong-tran/coakka-publish/blob/main/docs/coakka-runtime/reference/compatibility-matrix.md)
 
-Core owns configuration defaults, effective settings, capability probes,
-request delivery, deadlines, cancellation, terminal causes and native shutdown.
-Omission selects AUTO execution and MULTIPLEXED connections through Core.
-Omitted queue intent forwards zero for Core normalization. Inspect accepted
-Core facts rather than reporting input preferences as observed behavior.
+## Upgrade or migrate
 
-Swift owns ARC, Swift task/callback scheduling and representation safety across
-the C boundary. Borrowed native spans do not outlive their Core lease.
-Callbacks retain their required owners until retirement. A failed throwing
-close preserves owners for explicit retry; application cleanup must preserve
-both the operation failure and a close failure.
+Keep the same Git URL and `CoAkkaRuntime` product when upgrading from
+3.3.1. Update the exact requirement and run `swift package resolve` again.
+For a compatible version range, use `swift package update coakka-runtime-swift`.
 
-The engine uses Core-owned delivery and doorbell wakeup intent. Legacy output
-FD/pipe payload parsing is not the normal reader path. File and Stream share
-the same typed status/ownership law; unknown numeric Core values remain unknown.
+When moving from 2.x, recompile and follow the current throwing close and
+typed result contracts. Preserve both operation and close outcomes.
+[Migration notes](RELEASE_NOTES.md)
+
+## Features and guides
+
+### Request and reply
+
+Use `RuntimeHost.startLocal(...)` for an embedded first run and
+`RuntimeHost.start(...)` with explicit routes for an application host.
+Register a handler with `registerPayloadHandler(...)` and use
+`askPayload(...)` or `askPayloadAsync(...)`. The Core owns matching,
+deadlines and terminal outcomes.
+
+### Connection strategy
+
+Omit `connectionStrategy` in `ConnectorStartSpec` for Core's persistent
+TCP multiplexing. The default supports up to **8 remote calls per batch**
+and **16 in-flight exchanges per connection**. Inspect the selected mode
+with `tcpConnectionConfig()` and look up the batch limit in
+`deliveryConfig()`. Supply a `TcpConnectionStrategySpec` before startup to
+select another mode. Create a new runtime to change it.
+[Swift transport configuration](TRANSPORT_CONFIGURATION.md#connection-modes) ·
+[Connection strategy guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/reference/connection-strategies.md)
+
+### TCP and credentials
+
+Plaintext is the startup default. Supply a `TcpSecuritySpec` on startup
+for TLS or mutual TLS and inspect the active mode and credential
+generation through `tcpSecurityInfo()`.
+[TLS and mutual TLS](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/reference/tls-and-mtls.md)
+
+### Monitoring
+
+Optional collection is off by default. Pass `enableMonitor: true` to
+`ConnectorStartSpec`. Read the accepted state at
+`startupConfig().monitorEnabled` and use `health()` for public health facts.
+[Monitoring guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/operations/runtime-monitoring.md)
+
+### Hot reload
+
+Use `applyTcpSecurity(...)` for newer credentials within the active TLS
+or mutual TLS mode. Check the apply result and accepted generation. Create
+a new runtime to change security mode or connection strategy. Supply routes
+through the Swift startup spec.
+[Swift credential reload](TRANSPORT_CONFIGURATION.md#tls-reload)
+
+### Shutdown
+
+Use throwing close from the application's owner, outside its handler
+callbacks. A failed close retains owners for an explicit retry. Preserve
+the triggering operation failure when close also fails.
+[Scheduling and shutdown](TRANSPORT_CONFIGURATION.md#scheduling-and-shutdown)
+
+### File Lane
+
+Use `FileLane` to move bulk files. Core owns transfer status and owner grants.
+[File transfer guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/runtime-file-transfer.md)
+
+### Stream Lane
+
+Use `StreamLane` for framed streams. Copy borrowed bytes within a callback
+if they must outlive it.
+[Streaming guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/runtime-streaming.md)
 
 ## Deployment
 
-Deploy the app, dynamic CoAkkaRuntime module, its resource bundle and the
-matching ordinary Swift language runtime closure together. The package resource
-loader selects an owned OS/CPU image and uses application-relative bundle roots;
-it does not rely on an absolute SwiftPM build-tree path. Native-path overrides
-are development fixtures and are absent from installed-consumer qualification.
+Ship the app, the dynamic `CoAkkaRuntime` module, its resource bundle and
+the matching Swift runtime closure together. The loader selects its Core
+image relative to the application's bundle.
 
-## Migration from 2.x
+| Environment | Where to start |
+| --- | --- |
+| LAN | Connect processes over TCP using reachable endpoints. Configure TLS or mutual TLS when the deployment requires authenticated peers. [Cluster routing](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/runtime-cluster-routing.md) |
+| Containers and Kubernetes | Set runtime identity and routes at startup. Use your service DNS and normal rollout process. [Container and Kubernetes guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/operations/containerized-runtime.md) |
+| Bare-metal hosts and VMs | Install the package for the supported OS, architecture and app-host version. Follow the platform and lifecycle checks for your service. [Production readiness](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/operations/production-readiness.md) |
+| Edge and IoT gateways | Use a compatible host, such as a Raspberry Pi 5 running Linux ARM64. Check the native package and app-host floors first. [Edge and IoT guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/previews/edge-iot-android.md#edge-linux-first) |
 
-Recompile against 3.3.1. Host close can throw. Replace nonthrowing defer
-cleanup with a scope that records both causal failures. Runtime values and
-metadata now project the current typed Core contracts. Update names from the
-current API/sample rather than copying another language's identifiers.
+[Runtime operations guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/operations/README.md)
 
-Browse [CoAkka Samples](https://github.com/phuong-tran/coakka-samples) for
-examples across languages. The [Runtime benchmark page](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md)
-is the home for public benchmark results.
+## Samples, benchmarks and support
 
-See [transport configuration](TRANSPORT_CONFIGURATION.md),
-[release verification](RELEASE.md), [release notes](RELEASE_NOTES.md) and the
-[shared documentation](https://github.com/phuong-tran/coakka-samples/blob/main/docs/README.md).
+- [CoAkka Samples](https://github.com/phuong-tran/coakka-samples) for runnable examples across the ecosystem.
+- [CoAkka Publish](https://github.com/phuong-tran/coakka-publish) for releases, archives, checksums and platform evidence.
+- [Runtime benchmarks](https://github.com/phuong-tran/coakka-publish/blob/main/coakka-runtime/benchmark/README.md) and the [benchmark quickstart](https://github.com/phuong-tran/coakka-publish/blob/main/docs/pi5-benchmark-quickstart.md).
+- [CoAkka documentation](https://github.com/phuong-tran/coakka-samples/blob/main/docs/README.md) and the [AI-assisted integration guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/coakka-runtime/guides/ai-assisted-integration.md). Use the exact package and runnable sample when generating application code.
+
+[Contact and support guide](https://github.com/phuong-tran/coakka-samples/blob/main/docs/common/contact-and-support.md)
+
+## Sponsorship
+
+Sponsorship helps maintain CoAkka's connector testing, documentation
+and releases. [Sponsor CoAkka on GitHub](https://github.com/sponsors/phuong-tran).
+For sponsorship and licensing inquiries, email
+[contact@coakka.io](mailto:contact@coakka.io).
 
 ## License
 
-Connector source uses [Apache License 2.0](LICENSE). The bundled Core uses
-the [CoAkka Native Artifact License 1.2](NATIVE-LICENSE.md). See the
-[package license map](PACKAGE-LICENSE.md) and [NOTICE](NOTICE).
+**Free for application use, including commercial and production use.**
+
+Connector source, types, samples and documentation use the
+[Apache License 2.0](https://github.com/phuong-tran/coakka-samples/blob/main/LICENSE).
+Bundled native files use the
+[CoAkka Native Artifact License 1.2](https://github.com/phuong-tran/coakka-samples/blob/main/NATIVE-LICENSE.md).
+The native terms permit ordinary application, commercial and SaaS use.
+Offering CoAkka itself as a managed runtime or infrastructure requires a
+separate agreement. Each package includes offline license and notice files.
+[Package licensing](https://github.com/phuong-tran/coakka-samples/blob/main/docs/common/package-licensing.md)

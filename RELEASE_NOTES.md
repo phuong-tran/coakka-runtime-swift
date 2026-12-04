@@ -1,5 +1,10 @@
 # Swift Release Notes
 
+## 3.3.2
+
+Refreshes the Swift package README and release guidance. The bundled Core 3.3
+build remains `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1. The application-facing API and five native images are unchanged.
+
 ## 3.3.1
 
 Adopts full-feature Runtime Core 3.3, build `16bdd692faf918d1a959c073ad20318392659f4b`,

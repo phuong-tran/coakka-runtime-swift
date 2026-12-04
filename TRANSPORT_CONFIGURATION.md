@@ -6,7 +6,7 @@ it does not infer features from the package or silently substitute a mode.
 
 ## Startup And Defaults
 
-Swift 3.3.1 includes Core 3.3 (build
+Swift 3.3.2 includes Core 3.3 (build
 `16bdd692faf918d1a959c073ad20318392659f4b`, ABI 1). Inspect
 `deliveryConfig()` to read the delivery mode accepted by the running Core.
 Optional CPU/connection/I/O/monitor groups are passed to Core construction.

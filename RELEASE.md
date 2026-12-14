@@ -1,8 +1,5 @@
 # Verifying Swift connector 3.4.1
 
-> Private 3.4.1 candidate. Use the local candidate archive for verification.
-> The registry and Git tag commands illustrate installation after publication.
-
 The GitHub tag `v3.4.1` identifies the SwiftPM package with bundled Core 3.4,
 build `2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, ABI 1. Resolve the
 exact version with `swift package resolve` and check the tag's commit against

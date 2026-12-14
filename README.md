@@ -15,9 +15,6 @@ processes for requests, replies and events. Register a handler or call a service
 - Technical support at [support@coakka.io](mailto:support@coakka.io)
 - General inquiries at [contact@coakka.io](mailto:contact@coakka.io)
 
-> Private 3.4.1 candidate. Use the local candidate archive for verification.
-> The registry and Git tag commands illustrate installation after publication.
-
 ## Contents
 
 - [Overview](#overview)
@@ -128,7 +125,8 @@ the Core generation and the last number identifies the connector revision.
 ## Version `3.4.1`
 
 `3.4.1` is revision 1 on Core 3.4 build `2af7d7bbff82400ef7a4193ea74e764c67c8e5e8`, ABI 1.
-The release refreshes the package documentation and keeps the same native SDK.
+Core 3.4 preserves the original request deadline across eligible failover
+and isolates late replies to the expired stream on multiplexed TCP.
 
 SwiftPM requires Swift 6.0 or later. It builds the dynamic
 `CoAkkaRuntime` library and copies the matching bundled Core resources.
@@ -145,7 +143,7 @@ SwiftPM requires Swift 6.0 or later. It builds the dynamic
 ## Upgrade or migrate
 
 Keep the same Git URL and `CoAkkaRuntime` product when upgrading from
-3.3.1. Update the exact requirement and run `swift package resolve` again.
+3.3.1 or 3.3.2. Update the exact requirement and run `swift package resolve` again.
 For a compatible version range, use `swift package update coakka-runtime-swift`.
 
 When moving from 2.x, recompile and follow the current throwing close and
